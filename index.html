@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MEDINEXA – Smart Medicine Access &amp; Pharmacy Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ============ SIDEBAR NAVIGATION ============ -->
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#home" aria-label="MEDINEXA home">
+      <span class="brand-logo" data-icon="pill"></span>
+      <div>
+        <div class="brand-name">MEDINEXA</div>
+        <div class="brand-sub">Smart Medicine Access</div>
+      </div>
+    </a>
+
+    <nav>
+      <a href="#home" class="nav-link" data-view="home"><span data-icon="store"></span>Home</a>
+
+      <div class="nav-group">Patient</div>
+      <a href="#p-search" class="nav-link" data-view="p-search"><span data-icon="search"></span>Find Medicine</a>
+      <a href="#p-res" class="nav-link" data-view="p-res"><span data-icon="clipboard"></span>My Reservations</a>
+      <a href="#p-sched" class="nav-link" data-view="p-sched"><span data-icon="clock"></span>Medication Reminders</a>
+
+      <div class="nav-group">Pharmacy</div>
+      <a href="#ph-inv" class="nav-link" data-view="ph-inv"><span data-icon="package"></span>Inventory</a>
+      <a href="#ph-req" class="nav-link" data-view="ph-req"><span data-icon="inbox"></span>Reservation Requests<span class="nav-badge" id="badge-req" hidden>0</span></a>
+
+      <div class="nav-group">Admin</div>
+      <a href="#ad-dash" class="nav-link" data-view="ad-dash"><span data-icon="chart"></span>Admin Overview</a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <span class="badge badge-demo">Demo Data</span>
+      <p>All data is sample data stored in your browser. It does not represent real pharmacy stock.</p>
+    </div>
+  </aside>
+  <div class="overlay" id="sidebar-overlay"></div>
+
+  <!-- ============ MAIN AREA ============ -->
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open menu" data-icon="menu"></button>
+      <h1 id="page-title">Find Medicine</h1>
+
+      <div class="topbar-right">
+        <label class="pharmacy-switch" id="pharmacy-switch" hidden>
+          <span data-icon="store"></span>
+          <select id="pharmacy-select" aria-label="Select pharmacy account"></select>
+        </label>
+        <span class="badge badge-demo hide-sm">Demo Data</span>
+        <button class="btn btn-ghost btn-sm" data-action="reset-demo"><span data-icon="refresh"></span><span class="hide-sm">Reset Demo Data</span></button>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- ===== HOME / LANDING ===== -->
+      <section class="view" id="view-home">
+        <div class="hero">
+          <div class="hero-copy">
+            <span class="eyebrow">Smart medicine access · Prototype</span>
+            <h2 class="hero-title">Know which nearby pharmacy has your medicine before you go.</h2>
+            <p class="hero-text">MEDINEXA shows which pharmacies have a medicine in stock, lets you request a reservation, and helps pharmacies track stock and expiry dates so less medicine goes to waste.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#p-search"><span data-icon="search"></span>Find a medicine</a>
+              <a class="btn btn-ghost" href="#ph-inv"><span data-icon="package"></span>Open pharmacy dashboard</a>
+            </div>
+            <p class="hint">Everything here is Demo Data saved in your browser. MEDINEXA never recommends medicines or doses; follow your doctor's prescription.</p>
+          </div>
+          <div class="hero-panel">
+            <div class="panel-head"><strong>Paracetamol 500mg nearby</strong><span class="badge badge-demo">Demo Data</span></div>
+            <div id="home-preview"></div>
+          </div>
+        </div>
+
+        <div id="home-stats" class="stat-grid"></div>
+
+        <div class="card">
+          <div class="card-head"><h2>How a reservation works</h2></div>
+          <ol class="steps">
+            <li><strong>Search</strong>Type a medicine name and see every pharmacy that lists it, with stock, price and last update.</li>
+            <li><strong>Request</strong>Choose a pharmacy and send a reservation request for the quantity you need.</li>
+            <li><strong>Pharmacy decides</strong>The pharmacy sees the request and accepts or rejects it. Requests above available stock are blocked.</li>
+            <li><strong>Stock updates</strong>When accepted, the quantity leaves the pharmacy's inventory and you see the new status under My Reservations.</li>
+          </ol>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-head"><h2>For patients</h2></div>
+            <ul class="check-list">
+              <li>Search by medicine name</li>
+              <li>Reserve from a nearby pharmacy</li>
+              <li>Track Pending, Accepted and Rejected requests</li>
+              <li>Add reminders for prescribed medicines</li>
+            </ul>
+            <a class="btn btn-primary btn-sm" href="#p-search">Open patient view</a>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>For pharmacies</h2></div>
+            <ul class="check-list">
+              <li>Add and edit medicines with batch and expiry</li>
+              <li>Low-stock alerts below 10 units</li>
+              <li>Warnings 30 days before expiry</li>
+              <li>Accept or reject reservation requests</li>
+            </ul>
+            <a class="btn btn-primary btn-sm" href="#ph-inv">Open pharmacy view</a>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>For administrators</h2></div>
+            <ul class="check-list">
+              <li>Totals for pharmacies, medicines and reservations</li>
+              <li>Stock and expiry alerts across all pharmacies</li>
+              <li>Simple charts of requests and stock</li>
+            </ul>
+            <a class="btn btn-primary btn-sm" href="#ad-dash">Open admin view</a>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h2>Why it matters</h2></div>
+            <p class="plain">Patients often cannot tell which nearby pharmacy has the medicine they need. Pharmacies, meanwhile, carry excess stock of some items, run short of others, and lose money when medicine expires on the shelf. One shared view of stock helps both sides.</p>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>What this prototype does</h2></div>
+            <p class="plain"><strong>Working:</strong> search, reservations, accept and reject, stock updates, alerts, reminders while this page is open, and saving in your browser.</p>
+            <p class="plain"><strong>Not built yet:</strong> real pharmacies and accounts, syncing between devices, SMS or push reminders, and any AI forecasting.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PATIENT: FIND MEDICINE ===== -->
+      <section class="view" id="view-p-search">
+        <div class="notice notice-info">
+          <span data-icon="alert"></span>
+          <div><strong>Please note:</strong> MEDINEXA does not recommend medicines or dosages. Always follow your doctor's prescription.</div>
+        </div>
+
+        <div class="card">
+          <div class="toolbar">
+            <div class="input-icon grow">
+              <span data-icon="search"></span>
+              <input type="search" id="search-input" placeholder="Search medicine by name (e.g. Paracetamol)" autocomplete="off">
+            </div>
+            <select id="search-sort" aria-label="Sort results">
+              <option value="price">Sort: Price (low to high)</option>
+              <option value="stock">Sort: Stock (high to low)</option>
+              <option value="pharmacy">Sort: Pharmacy name</option>
+            </select>
+          </div>
+          <p class="hint" id="search-note"></p>
+          <div id="search-results"></div>
+        </div>
+      </section>
+
+      <!-- ===== PATIENT: RESERVATIONS ===== -->
+      <section class="view" id="view-p-res" hidden>
+        <div id="res-summary" class="stat-grid"></div>
+        <div class="card">
+          <div class="card-head">
+            <h2>Reservation History</h2>
+            <select id="res-filter" aria-label="Filter by status">
+              <option value="all">All statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Accepted">Accepted</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+          <div id="res-list"></div>
+        </div>
+      </section>
+
+      <!-- ===== PATIENT: MEDICATION SCHEDULE ===== -->
+      <section class="view" id="view-p-sched" hidden>
+        <div class="notice notice-info">
+          <span data-icon="alert"></span>
+          <div>Enter only what your doctor has prescribed. MEDINEXA never suggests medicines or dosages. Reminders appear on screen while this page is open in your browser.</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h2>Add Medication Schedule</h2></div>
+            <form id="schedule-form" novalidate>
+              <label>Medicine name
+                <input type="text" name="medicine" placeholder="As written in your prescription" maxlength="60">
+              </label>
+              <div class="form-row">
+                <label>Prescribed time
+                  <input type="time" name="prescribed">
+                </label>
+                <label>Reminder time
+                  <input type="time" name="reminder">
+                </label>
+              </div>
+              <p class="hint">Tip: set the reminder a few minutes before the prescribed time.</p>
+              <div class="form-error" id="schedule-error" hidden></div>
+              <button type="submit" class="btn btn-primary"><span data-icon="plus"></span>Add Schedule</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h2>Upcoming Reminders</h2></div>
+            <div id="upcoming-list"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2>All Medication Schedules</h2></div>
+          <div id="schedule-list"></div>
+        </div>
+      </section>
+
+      <!-- ===== PHARMACY: INVENTORY ===== -->
+      <section class="view" id="view-ph-inv" hidden>
+        <div class="page-sub" id="inv-heading"></div>
+        <div id="inv-summary" class="stat-grid"></div>
+        <div id="inv-alerts"></div>
+
+        <div class="card">
+          <div class="toolbar">
+            <div class="input-icon grow">
+              <span data-icon="search"></span>
+              <input type="search" id="inv-filter" placeholder="Filter inventory by medicine name" autocomplete="off">
+            </div>
+            <button class="btn btn-primary" data-action="add-med"><span data-icon="plus"></span>Add Medicine</button>
+          </div>
+          <div id="inv-table"></div>
+        </div>
+      </section>
+
+      <!-- ===== PHARMACY: REQUESTS ===== -->
+      <section class="view" id="view-ph-req" hidden>
+        <div class="page-sub" id="req-heading"></div>
+        <div id="req-summary" class="stat-grid"></div>
+        <div class="card">
+          <div class="card-head"><h2>Incoming Reservation Requests</h2></div>
+          <div id="req-table"></div>
+        </div>
+      </section>
+
+      <!-- ===== ADMIN ===== -->
+      <section class="view" id="view-ad-dash" hidden>
+        <div class="notice notice-warn">
+          <span data-icon="alert"></span>
+          <div><strong>Demo Data:</strong> every number on this page comes from sample data saved in this browser. It is not real pharmacy information.</div>
+        </div>
+        <div id="admin-cards" class="stat-grid"></div>
+        <div id="admin-charts" class="grid-2"></div>
+        <div id="admin-alerts" class="grid-2"></div>
+        <div class="card">
+          <div class="card-head"><h2>Registered Pharmacies <span class="badge badge-demo">Demo Data</span></h2></div>
+          <div id="admin-pharmacies"></div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        MEDINEXA prototype &middot; Hackathon demo &middot; Demo Data only &middot; Not a substitute for professional medical advice
+      </footer>
+    </main>
+  </div>
+</div>
+
+<!-- Modal container (used for reserve / add / edit forms) -->
+<div id="modal-root"></div>
+<!-- Toast notifications -->
+<div id="toast-root" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
